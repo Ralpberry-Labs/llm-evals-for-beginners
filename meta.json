@@ -1,0 +1,5 @@
+{
+  "description": "LLM evals for beginners: a hands-on course on evaluating LLM apps - test sets, deterministic metrics, LLM-as-judge and its biases, judge agreement, confidence intervals, regression testing and release gates, RAG and agent evals. Dependency-free Python.",
+  "topics": ["llm-evals", "llm-evaluation", "for-beginners", "llm-as-a-judge", "ai-evaluation", "regression-testing", "llm", "rag-evaluation", "prompt-engineering", "machine-learning", "python", "tutorial", "ai-course"],
+  "pages": true
+}
