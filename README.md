@@ -296,6 +296,18 @@ Design choices built in:
 
 Wire it into CI on every pull request that touches prompts, models, retrieval or tools. Keep the baseline results in version control or as a CI artifact. When a regression is intended (for example a deliberate behaviour change), update the expected values in the same pull request, which makes the change explicit in review.
 
+### Can a passing report be incomplete?
+
+Suppose you planned 45 cases and need 95% to pass with no regressions. A saved report shows 42 passes, two failures and no regressions. Would you ship? What if the file has 45 rows because one passing row appears twice?
+
+```bash
+python lessons/lesson08_coverage.py
+```
+
+Compare the two possible results for case 45. Then try replacing the duplicate with a passing case from a different test set. Check that each planned ID appears exactly once before you trust the rate. A recorded crash still counts as a failure in `evalkit`. A lost row leaves the outcome unknown.
+
+The synthetic counts come from the [Hermes Jailbench release example](https://github.com/hermes-labs-ai/hermes-jailbench/blob/main/docs/synthetic-release-decision.md). Here we count passes instead of flags.
+
 ## Lesson 9: Evaluating RAG and agents
 
 **RAG**: evaluate retrieval and generation separately, or you will not know which half to fix.
@@ -425,7 +437,7 @@ llm-evals-for-beginners/
 │   ├── systems.py            # bot_v1 and bot_v2 (offline stand-ins) + real-model wrapper
 │   ├── scorers.py            # per-case-type scoring
 │   └── run_eval.py           # the end-to-end demo
-├── lessons/              # lesson03_metrics, lesson05_judge, lesson06_agreement, lesson07_stats
+├── lessons/              # lesson03_metrics, lesson05_judge, lesson06_agreement, lesson07_stats, lesson08_coverage
 ├── tests/test_evalkit.py # 18 tests
 ├── LICENSE
 └── README.md
